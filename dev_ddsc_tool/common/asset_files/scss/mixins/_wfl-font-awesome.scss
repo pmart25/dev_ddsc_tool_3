@@ -1,0 +1,11 @@
+@mixin wfl-font-awesome($position: after, $iconCode: "\f078") {
+    &::#{$position} {
+        content: $iconCode;
+        font: {
+            family: FontAwesome;
+        }
+        text-rendering: auto;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+}

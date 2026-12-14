@@ -1,0 +1,22 @@
+// WFL pxToRem function
+//===============================
+// @version 1.0.0
+//
+// A function to calculate a px value to rem
+//
+// ######Example:
+// <style>
+//     .wfl-select-arrow {
+//         font-size: pxToRem(24);
+//         width: pxToRem(30);
+//     }
+// </style>
+//
+// $param: {Integer} pixelValue: number to translate to rem, without unit
+// $param: {Integer} remScaleFactor: base value for calculation (Default: 16px = 1rem)
+
+$remScaleFactorDefault: 16;
+
+@function pxToRem($pixelValue, $remScaleFactor: $remScaleFactorDefault) {
+    @return #{$pixelValue / $remScaleFactor}rem;
+}

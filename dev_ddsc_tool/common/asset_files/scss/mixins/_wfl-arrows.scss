@@ -1,0 +1,41 @@
+//WFL Arrow mixin
+//===============================
+// @version 1.0.0
+//
+//
+
+@mixin wfl-arrow($width: 20px, $height: 10px, $color: blue, $align: false, $margin-right: 0, $ratioBlock: 0.60) {
+    // 0 = 0%, 1 = 100%
+    $ratioBlockWidth: $ratioBlock;
+    $blockWidth: $width * $ratioBlockWidth;
+    $arrowWidth: $width * (1 - $ratioBlockWidth);
+    
+    display: inline-block;
+    position: relative;
+    width: $blockWidth;
+    height: $height;
+    background: {
+        color: $color;
+    }
+    margin: {
+        right: $arrowWidth + $margin-right;
+    }
+    
+    @if($align == true) {
+        vertical-align: middle;
+    }
+    
+    &::after {
+        content: "";
+        position: absolute;
+        left: $blockWidth;
+        top: -#{$height / 2};
+        width: 0;
+        height: 0;
+        border: {
+            left: $arrowWidth solid $color;
+            top: $height solid transparent;
+            bottom: $height solid transparent;
+        }
+    }
+}

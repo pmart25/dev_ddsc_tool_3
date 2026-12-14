@@ -1,0 +1,24 @@
+// Min-Width: 576 px
+@media screen and (min-width: $bootstrap-sm) {
+    
+}
+
+// Min-Width: 576 px and Max-Width: 767 px
+@media screen and (min-width: $bootstrap-sm) and (max-width: $bootstrap-sm-max) {
+    
+}
+
+// Min-Width: 576 px and Max-Width: 991 px
+@media screen and (min-width: $bootstrap-sm) and (max-width: $bootstrap-md-max) {
+    
+}
+
+// Min-Width: 576 px and Max-Width: 1199 px
+@media screen and (min-width: $bootstrap-sm) and (max-width: $bootstrap-lg-max) {
+    
+}
+
+// Max-Width: 767 px
+@media screen and (max-width: $bootstrap-sm-max) {
+    
+}

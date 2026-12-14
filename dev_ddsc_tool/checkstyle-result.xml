@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<checkstyle version="2.8.1">
+<file name="/foobar/jenkins/workspace/DDC Deutsche Datenschutz Consult LIVE/frontend/views/questions/_questions.php">
+ <error line="158" column="127" severity="warning" message="Line exceeds 120 characters; contains 127 characters" source="Generic.Files.LineLength.TooLong"/>
+ <error line="161" column="128" severity="warning" message="Line exceeds 120 characters; contains 129 characters" source="Generic.Files.LineLength.TooLong"/>
+ <error line="169" column="126" severity="warning" message="Line exceeds 120 characters; contains 126 characters" source="Generic.Files.LineLength.TooLong"/>
+ <error line="186" column="1" severity="warning" message="Line exceeds 120 characters; contains 127 characters" source="Generic.Files.LineLength.TooLong"/>
+</file>
+<file name="/foobar/jenkins/workspace/DDC Deutsche Datenschutz Consult LIVE/common/models/Questionnaire.php">
+ <error line="699" column="136" severity="warning" message="Line exceeds 120 characters; contains 136 characters" source="Generic.Files.LineLength.TooLong"/>
+</file>
+</checkstyle>
+

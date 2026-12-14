@@ -1,0 +1,47 @@
+# phpstorm project files
+.idea
+
+# netbeans project files
+nbproject
+
+# zend studio for eclipse project files
+.buildpath
+.project
+.settings
+
+# windows thumbnail cache
+Thumbs.db
+
+# composer vendor dir
+/vendor
+
+# composer itself is not needed
+composer.phar
+
+# Mac DS_Store Files
+.DS_Store
+
+# phpunit itself is not needed
+phpunit.phar
+# local phpunit config
+/tests/phpunit/runtime
+/tests/phpunit/phpunit/coverage/dashboard.html
+/tests/phpunit/phpunit.xml
+
+# toobox controller in console
+/console/controllers/ToolboxController.php
+
+
+#frontend web assets folder
+
+/frontend/web/assets
+.vscode
+
+# vagrant runtime
+/.vagrant
+
+# scss
+.scss-cache
+.sass-cache
+
+node_modules

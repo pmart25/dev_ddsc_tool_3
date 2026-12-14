@@ -1,0 +1,19 @@
+// Min-Width: 768px
+@media screen and (min-width: $bootstrap-md) {
+    
+}
+
+// Min-Width: 768px and Max-Width: 991px
+@media screen and (min-width: $bootstrap-md) and (max-width: $bootstrap-md-max){
+    
+}
+
+// Min-Width: 768px and Max-Width: 1199px
+@media screen and (min-width: $bootstrap-md) and (max-width: $bootstrap-lg-max) {
+    
+}
+
+// Max-Width: 991px
+@media screen and (max-width: $bootstrap-md-max) {
+    
+}
