@@ -4,30 +4,29 @@ declare(strict_types=1);
 
 namespace App\Models;
 
-use Yiisoft\Db\Connection\ConnectionInterface;
-use Yiisoft\Db\Query\Query;
+use PDO;
 
 final class QuestionnaireRepository
 {
     public function __construct(
-        private readonly ConnectionInterface $db,
+        private readonly PDO $pdo,
     ) {}
 
     public function findTitleById(int $id, bool $allowDraft = false): ?QuestionnaireTitleDto
     {
-        $statuses = [1]; // PUB_STATUS_PUBLISHED
+        $statuses = [1];
         if ($allowDraft) {
-            $statuses[] = 2; // PUB_STATUS_DRAFT
+            $statuses[] = 2;
         }
 
-        $row = (new Query($this->db))
-            ->select(['id', 'title'])
-            ->from('questionnaires')
-            ->where(['id' => $id])
-            ->andWhere(['in', 'status', $statuses])
-            ->one();
+        $placeholders = implode(',', array_fill(0, count($statuses), '?'));
+        $sql = "SELECT id, title FROM questionnaires WHERE id = ? AND status IN ({$placeholders}) LIMIT 1";
 
-        if ($row === false || $row === null) {
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute([$id, ...$statuses]);
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        if (!is_array($row)) {
             return null;
         }
 
