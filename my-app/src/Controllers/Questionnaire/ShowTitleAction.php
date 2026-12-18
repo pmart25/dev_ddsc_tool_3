@@ -9,6 +9,7 @@ use Psr\Http\Message\ResponseFactoryInterface;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\RequestHandlerInterface;
+use Yiisoft\Router\CurrentRoute;
 use Yiisoft\View\WebView;
 
 final class ShowTitleAction implements RequestHandlerInterface
@@ -17,11 +18,12 @@ final class ShowTitleAction implements RequestHandlerInterface
         private readonly QuestionnaireRepository $repository,
         private readonly ResponseFactoryInterface $responseFactory,
         private readonly WebView $view,
+        private readonly CurrentRoute $currentRoute,
     ) {}
 
     public function handle(ServerRequestInterface $request): ResponseInterface
     {
-        $id = (int) ($request->getAttribute('id') ?? 0);
+        $id = (int) ($this->currentRoute->getArgument('id') ?? 0);
         $item = $this->repository->findTitleById($id, allowDraft: false);
 
         if ($item === null) {
