@@ -1,0 +1,65 @@
+//WFL Select Arrow mixin
+//===============================
+// @version 1.0.0
+//
+//The mixin provides you a cross-browser compatible method to add an universal styling of select-fields.
+//
+//######Example:
+//<div class="wfl-select-arrow">
+//    <select name="name">
+//        <option value="1">Text 1</option>
+//        <option value="2">Text 2</option>
+//    </select>
+//</div>
+//
+//<style>
+//    .wfl-select-arrow {
+//        @include wfl-select-arrow(color, widthOfArrow, heightOfArrow);
+//    }
+//</style>
+//
+//$param: {String} color: The color of the arrow (Default: grey)
+//$param: {String} width: Width of arrow (Default: 16px)
+//$param: {String} height: Height of arrow (Default: 8px)
+//$param: {String} borderColor: Color of Select-border (Default: transparent)
+
+@mixin wfl-select-arrow($color: grey, $width: 16px, $height: 8px, $borderColor: transparent) {
+    position: relative;
+    display: inline-block;
+    
+    select {
+        @include appearance(none);
+        padding: {
+            right: $width + 8px;
+        }
+        cursor: pointer;
+        border: 1px solid $borderColor;
+        width: 100%;
+    
+        // remove dotted outline on macOS
+        &:-moz-focusring {
+            color: transparent;
+            text-shadow: 0 0 0 #000;
+        }
+    }
+    
+    &::after {
+        content: "";
+        width: 0;
+        height: 0;
+        display: block;
+        position: absolute;
+        top: 50%;
+        right: 8px;
+        border: {
+            top: $height solid $color;
+            left: $width / 2 solid transparent;
+            right: $width / 2 solid transparent;
+        }
+        margin: {
+            top: -($height / 2);
+        }
+        cursor: pointer;
+        pointer-events: none;
+    }
+}

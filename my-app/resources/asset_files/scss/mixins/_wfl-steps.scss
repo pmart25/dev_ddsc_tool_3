@@ -1,0 +1,200 @@
+//WFL Step mixin
+//===============================
+// @version 1.0.0
+//
+//The mixin provides you a cross-browser compatible method to add an universal styling of a step overview,
+// for example for checkout processes.
+//
+//######Example:
+//<div class="wfl-step-container">
+//    <div class="step">
+//        <div/span/h3/*>
+//            <span class="number">1</span><span class=text">Step 1</span>
+//        </div/span/h3/*>
+//    </div>
+//
+//    <div class="step active">
+//        <div/span/h3/*>
+//            <span class="number">2</span><span class=text">Step 2</span>
+//        </div/span/h3/*>
+//    </div>
+//
+//    <div class="step">
+//        <div/span/h3/*>
+//            <span class="number">3</span><span class=text">Step 3</span>
+//        </div/span/h3/*>
+//    </div>
+//
+//    <div class="step">
+//        <div/span/h3/*>
+//            <span class="number">4</span><span class=text">Step 4</span>
+//        </div/span/h3/*>
+//    </div>
+//</div>
+//
+//<style>
+//    .wfl-step-container {
+//        @include wfl-steps(4, 60px, lightgrey, green, red);
+//    }
+//</style>
+//
+//$param: {Integer} numberOfSteps: Number of steps of checkout process (Default: 4);
+//$param: {String} height: Height of step block (Default: 60px)
+//$param: {String} colorBeforeActive: color of steps before the step with active class (step 1 @example) (Default: grey);
+//$param: {String} colorActive: color of active status (step 2 @example) (Default: lightgrey);
+//$param: {String} colorAfterActive: color of steps after the step with active class (step 3 and 4 @example) (Default: #eeede8);
+
+@mixin wfl-steps($numberOfSteps: 4, $height: 60px,
+ $colorBeforeActive: grey, $colorActive: green, $colorAfterActive: #eeede8,
+ $fontColorBeforeActive: lightgrey, $fontColorActive: white, $fontColorAfterActive: black) {
+    
+    @include clearfix();
+    
+    // padding of step content container
+    $padding: ($height / 2 - 2) * 0.75;
+    
+    // width of before/after arrows
+    $arrowWidth: $height / 2 - 5;
+    
+    // round up/down each value to prevent numbers with digit (cause render problems)
+    $arrowTopHeight: ceil($height / 2);
+    $arrowBottomHeight: floor($height / 2);
+    
+    // left/right position of arrows */
+    $arrowPosition: $padding - $arrowWidth;
+    
+    // add an forward-arrow to each step except the last one
+    & > :nth-child(-n+#{$numberOfSteps - 1}) {
+        padding: {
+            right: floor($padding / 2);
+        }
+        
+        &::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: floor($padding / 2) - $arrowWidth;
+            width: 0;
+            height: 0;
+            border: {
+                bottom: $arrowBottomHeight solid transparent;
+                top: $arrowTopHeight solid transparent;
+                left: $arrowWidth solid $colorBeforeActive;
+            }
+        }
+    }
+    
+    // add an backward-arrow to each step except the first one
+    & > :nth-child(n+2) {
+        padding: {
+            left: $padding;
+        }
+        
+        &::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: $arrowPosition;
+            width: 0;
+            height: 0;
+            border: {
+                bottom: $arrowBottomHeight solid $colorBeforeActive;
+                top: $arrowTopHeight solid $colorBeforeActive;
+                left: $arrowWidth solid transparent;
+            }
+        }
+    }
+    
+    // increase z-indexes of steps backward, the first one need the highest index.
+    @for $index from 1 through $numberOfSteps {
+        & > :nth-child(#{$index}) {
+            z-index: $numberOfSteps - $index + 1;
+        }
+    }
+    
+    .step {
+        width: calc(100% / #{$numberOfSteps});
+        float: left;
+        position: relative;
+        
+        %verticalAlignMiddle {
+            display: inline-block;
+            vertical-align: middle;
+        }
+        
+        // color for steps before the active one
+        & > * {
+            background: {
+                color: $colorBeforeActive;
+            }
+            color: $fontColorBeforeActive;
+            margin: 0;
+            height: $height;
+            display: block;
+            
+            &::before {
+                @extend %verticalAlignMiddle;
+                width: 0;
+                height: 100%;
+                content: "";
+            }
+            
+            .number {
+                @extend %verticalAlignMiddle;
+                width: 15px;
+            }
+            
+            .text {
+                @extend %verticalAlignMiddle;
+                width: calc(100% - 15px);
+                @include hyphens();
+            }
+        }
+        
+        // set color of active step
+        &.active {
+            & > * {
+                background: {
+                    color: $colorActive;
+                }
+                color: $fontColorActive;
+            }
+            
+            &::before {
+                border: {
+                    top-color: $colorActive;
+                    bottom-color: $colorActive;
+                }
+            }
+            
+            &::after {
+                border: {
+                    left-color: $colorActive;
+                }
+            }
+            
+            // set color of steps following the active one
+            & ~ .step {
+                & > * {
+                    background: {
+                        color: $colorAfterActive;
+                    }
+                    color: $fontColorAfterActive;
+                }
+                
+                &::before {
+                    border: {
+                        top-color: $colorAfterActive;
+                        bottom-color: $colorAfterActive;
+                    }
+                }
+                
+                &::after {
+                    border: {
+                        left-color: $colorAfterActive;
+                    }
+                }
+            }
+        }
+    }
+}

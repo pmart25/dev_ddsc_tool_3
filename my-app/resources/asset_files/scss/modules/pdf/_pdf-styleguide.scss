@@ -1,0 +1,11 @@
+
+/* INFO: DOMPDF only supports normal font weight */
+$font-family-light: 'Ubuntu-Light', sans-serif !default;
+$font-family-normal: 'Ubuntu-Medium', sans-serif !default;
+$font-family-bold: 'Ubuntu-Bold', sans-serif !default;
+
+
+* {
+    font-family: $font-family-normal;
+    font-size: 12px;
+}

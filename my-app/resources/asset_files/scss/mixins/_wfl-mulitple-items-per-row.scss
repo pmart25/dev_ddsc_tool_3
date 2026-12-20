@@ -1,0 +1,23 @@
+//WFL Multiple Items Per Row mixin
+//===============================
+// @version 1.0.0
+//
+
+@mixin wfl-multiple-items-per-row($className: wfl-multiple-items, $itemsPerRow: 4, $marginBetweenItems: 10px) {
+    .#{$className} {
+        display: inline-block;
+        width: calc(#{100 / $itemsPerRow}% - unquote("#{$marginBetweenItems} * #{$itemsPerRow - 1}") / #{$itemsPerRow});
+        
+        & + .#{$className} {
+            margin: {
+                left: $marginBetweenItems;
+            }
+            
+            &:nth-of-type(#{$itemsPerRow}n + 1) {
+                margin: {
+                    left: 0;
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,147 @@
+@use "modules/pdf/pdf-styleguide" as styleguide;
+
+@page {
+  margin-top: 31mm;
+  margin-bottom: 21mm;
+}
+
+table {
+  width: 100%;
+}
+
+td:first-of-type, td:last-of-type {
+  width: 24mm;
+}
+
+#header {
+  top: -23mm;
+  position: fixed;
+  width: 100%;
+
+  #header-table {
+    td {
+      vertical-align: middle;
+    }
+
+    .ddc-logo-cell {
+      .ddc-logo {
+        height: 10mm;
+        width: auto;
+      }
+    }
+
+    .user-data {
+      font-size: 7pt;
+      font-family: styleguide.$font-family-light;
+      text-align: right;
+    }
+
+    .spacing-row {
+      height: 4mm;
+    }
+
+    .hr-cell {
+      color: #B8B8B8;
+    }
+  }
+}
+
+footer {
+  position: fixed;
+  width: 100%;
+  bottom: 0mm;
+
+  .hr-cell {
+    color: #B8B8B8;
+  }
+
+  .spacing-row {
+    height: 2mm;
+  }
+
+  .company-data {
+    vertical-align: top;
+    font-size: 7pt;
+
+    .pagenumber {
+      float: right;
+
+      &:after {
+        content: counter(page);
+        font-size: 12pt;
+        text-align: right;
+        font-family: styleguide.$font-family-bold;
+      }
+    }
+
+    &:after {
+      clear: both;
+    }
+  }
+
+  .bottom-spacing-row {
+    height: 3mm;
+  }
+}
+
+#table-questions {
+  td {
+    vertical-align: middle;
+  }
+
+  .questionnaire-title {
+    margin-bottom: 7mm;
+    font-size: 17pt;
+    font-family: styleguide.$font-family-bold;
+  }
+
+  .question {
+    background-color: #F5F5F5;
+    font-size: 9pt;
+
+    .question-number {
+      padding: 3mm 0 3mm 3mm;
+      width: 7mm;
+      font-family: styleguide.$font-family-bold;
+    }
+
+    .question-title {
+      padding: 3mm 3mm 3mm 0;
+      width: auto;
+      font-family: styleguide.$font-family-light;
+    }
+  }
+
+  .answer {
+    padding: {
+      top: 4mm;
+      bottom: 4mm;
+      left: 10mm;
+      right: 6mm;
+    }
+    font-size: 10pt;
+    box-sizing: border-box;
+    border: {
+      top: 0;
+      left: 1px solid #DADADA;
+      right: 1px solid #DADADA;
+      bottom: 1px solid #DADADA;
+    }
+  }
+
+  .spacing {
+    height: 18px;
+
+    &:last-of-type {
+      height: 0;
+    }
+  }
+
+  .q-and-a-block-table {
+    width: 100%;
+
+    td {
+      width: 100%;
+    }
+  }
+}

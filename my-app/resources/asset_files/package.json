@@ -1,0 +1,21 @@
+{
+  "name": "asset_files",
+  "scripts": {
+    "build-assets": "gulp"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.2.6",
+    "gulp": "^4.0.2",
+    "gulp-dart-sass": "^1.1.0",
+    "gulp-postcss": "^9.0.0",
+    "gulp-rename": "^2.0.0",
+    "gulp-sourcemaps": "^3.0.0",
+    "gulp-uglify": "^3.0.2",
+    "postcss": "8.3.5",
+    "sass": "^1.99.0"
+  },
+  "dependencies": {
+    "node-gyp": "^11.5.0",
+    "saas": "^1.0.0"
+  }
+}

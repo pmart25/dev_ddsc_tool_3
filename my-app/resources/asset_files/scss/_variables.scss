@@ -1,0 +1,6 @@
+// scss/_variables.scss
+@forward "variables/fonts";   // Changed from @use to @forward
+@forward "variables/icons";
+@forward "variables/bootstrap";
+@forward "variables/colors";
+@forward "variables/sizes";

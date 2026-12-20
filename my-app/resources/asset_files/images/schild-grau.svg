@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 82.6 84.514">
+  <defs>
+    <style>
+      .cls-1, .cls-2 {
+        fill: #fff;
+      }
+
+      .cls-1 {
+        fill-rule: evenodd;
+      }
+    </style>
+  </defs>
+  <g id="Gruppe_12480" data-name="Gruppe 12480" transform="translate(-1207 -898)">
+    <g id="Gruppe_12357" data-name="Gruppe 12357" transform="translate(1207 898.014)">
+      <path id="Pfad_419" data-name="Pfad 419" class="cls-1" d="M22.4,21.8c42-19,67.7,19.8,19.7,62.2C61,73,80.8,57.4,82.6,15.3c-10.4-1.2-47-13.6-60.2,6.5Z"/>
+      <path id="Pfad_420" data-name="Pfad 420" class="cls-1" d="M37.1,60.2C-.3,33.4,20.4-8.3,81.1,12,62.2,1.2,38.8-8.2,1.5,11.3c4.1,9.6,11.7,47.6,35.6,48.9Z"/>
+      <path id="Pfad_421" data-name="Pfad 421" class="cls-1" d="M63.7,29.1C59.2,75,12.7,77.8,0,15.1.1,36.9,3.6,61.8,39.2,84.5c6.2-8.5,35.3-34,24.5-55.4Z"/>
+    </g>
+    <path id="ic_arrow_upward_24px" class="cls-2" d="M4,16l2.115,2.115L14.5,9.745V28h3V9.745l8.37,8.385L28,16,16,4Z" transform="translate(1232 919)"/>
+  </g>
+</svg>

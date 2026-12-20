@@ -1,0 +1,49 @@
+/*
+Keyframe mixin
+=============================================
+The mixins provides you a cross-browser compatible method to set a keyframe.
+
+Please refer to <http://caniuse.com/#search=keyframe> to see the browser support table of the feature.
+
+######Example:
+`@include keyframes([name], [frames]);`
+
+`@param: {String} name: The keyframe animation name`<br/>
+`@param: {String} frames: the animation frames`
+*/
+
+@mixin keyframes($name) {
+    @-webkit-keyframes #{$name} {
+        @content;
+    }
+    
+    @-moz-keyframes #{$name} {
+        @content;
+    }
+    
+    @keyframes #{$name} {
+        @content;
+    }
+}
+
+@mixin keyframe--spin($name: keyframe--spin) {
+    @include keyframes(keyframe--spin) {
+        from {
+            @include rotate(0)
+        }
+        to {
+            @include rotate(360deg)
+        }
+    };
+}
+
+@mixin keyframe--spin-reverse($name: keyframe--spin-reverse) {
+    @include keyframes(keyframe--spin-reverse) {
+        0% {
+            @include rotate(360deg)
+        }
+        100% {
+            @include rotate(0)
+        }
+    };
+}

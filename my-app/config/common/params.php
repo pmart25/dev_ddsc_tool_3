@@ -16,6 +16,15 @@ return [
     'yiisoft/aliases' => [
         'aliases' => require __DIR__ . '/aliases.php',
     ],
+    'app.debug' => true, // only debug in local
+    
+    
+    'yiisoft/log' => [
+        'traceLevel' => 3, // 0 for deactivated the stack traces
+        'excludedTracePaths' => [
+            'vendor/',
+        ],
+    ],    
 
     'yiisoft/view' => [
         'basePath' => null,

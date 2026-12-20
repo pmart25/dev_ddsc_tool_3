@@ -1,0 +1,11 @@
+$headerTopHeight: 40;
+$headerBottomHeight: 50;
+$headerHeight: $headerTopHeight + $headerBottomHeight;
+$headerActiveBorder: 5;
+
+$mainTopPadding: 30;
+
+$globalButtonSizeInPx: 50;
+$globalButtonLineHeightWithBorder: $globalButtonSizeInPx - 2;
+$globalButtonLineHeight: $globalButtonSizeInPx;
+$questionModalPaddingInPx: 30;

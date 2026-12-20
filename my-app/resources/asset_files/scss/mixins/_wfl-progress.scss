@@ -1,0 +1,93 @@
+//WFL Progress mixin
+//===============================
+// @version 1.0.0
+//
+//The mixin provides you a cross-browser compatible method to style progress-bars.
+//The main mixin 'progress' styles the progressbar directly and don´t need any special structure.
+//If you want to rounded border you need to add a container around the progress. Reason is that progressbar behave a bit
+//strange with border-radius. If value of progress is still zero, everything would be fine. If value is greater than 0 and
+//smaller then 'max' only the right border-radius is ok while the left on does not clip the background.
+
+//######Example:
+//<progress value='50' max='100'></progress>
+//
+//<style>
+//    progress {
+//        @include wfl-progress($background: green, $progress: red);
+//    }
+//</style>
+//
+//<div class='wfl-round-progress'>
+//    <progress value='0.2' max='1'></progress>
+//</div>
+//
+//<style>
+//    .wfl-round-progress {
+//        @nclude wfl-progress-radius(12px);
+//    }
+//</style>
+//
+//$param: {String} color: The color of the arrow (Default: grey)
+//$param: {String} width: Width of arrow (Default: 16px)
+//$param: {String} height: Height of arrow (Default: 8px)
+//$param: {String} borderColor: Color of Select-border (Default: transparent)
+//
+
+@mixin wfl-progress($background: lightblue, $progress: blue) {
+    &, &[role] {
+        @include appearance();
+        width: 100%;
+        border: {
+            width: 0;
+        }
+    }
+    
+    // Background
+    &, &[role][aria-valuenow] {
+        background: $background;
+    }
+    
+    // Chrome
+    &::-webkit-progress-bar {
+        background: $background;
+    }
+    // end Background
+    
+    // Progress Value
+    // IE10
+    & {
+        color: $progress;
+    }
+    
+    // Firefox
+    &::-moz-progress-bar {
+        background: $progress;
+    }
+    
+    // Chrome
+    &::-webkit-progress-value {
+        background: $progress;
+    }
+    
+    // Polyfill
+    &[aria-valuenow]::before {
+        background: $progress;
+    }
+}
+
+@mixin wfl-progress-radius($radius: 8px) {
+    & {
+        overflow: hidden;
+        border: {
+            radius: $radius;
+        }
+        
+        progress {
+            display: block;
+            border: {
+                width: 0;
+                color: transparent;
+            }
+        }
+    }
+}

@@ -1,0 +1,12 @@
+//WFL Border Reset mixin
+//===============================
+// @version 1.0.0
+//
+//
+
+@mixin wfl-border-reset() {
+    border: {
+        width: 0;
+        color: transparent;
+    }
+}

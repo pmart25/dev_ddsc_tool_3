@@ -1,0 +1,37 @@
+/*
+normalize mixin
+====================================================
+The mixins provides you a cross-browser compatible method to normalize typical elements.<br />
+e.g. remove spinners of input type number fields.
+
+
+######Example:
+input[type="number"] {
+    @import normalize_input([value]);
+}
+*/
+
+/*
+change behavior of input fields spinner e.g. type number
+@param {String} $value type of appearance
+@default textfield
+*/
+@mixin normalize_input($value: textfield) {
+    /* Firefox */
+    @include appearance($value);
+    
+    /* Webkit, Edge */
+    &::-webkit-inner-spin-button,
+    &::-webkit-outer-spin-button {
+        @include appearance($value);
+        /*
+        * said to break chrome
+        */
+        //display: none;
+        
+        /*
+        * seems like webkit browser would still have a margin
+        */
+        margin: 0;
+    }
+}
